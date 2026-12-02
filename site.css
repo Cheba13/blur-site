@@ -1409,3 +1409,39 @@ a:hover .lens .ring, button:hover .lens .ring { transform: rotate(135deg); }
 .live-grid .film-1 { grid-row: auto; }
 .voices-note { min-width: 230px; } .voices-grid { grid-template-columns: .8fr 1.2fr; }
 .form-note a, #form-status a { text-decoration: underline; text-underline-offset: 3px; }
+
+.photo-archive .bs-grid {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  padding: 8px 0 18px;
+}
+.bs-grid .bs-tile {
+  flex: 0 0 clamp(146px, 17vw, 240px);
+  margin: 0;
+  scroll-snap-align: start;
+}
+.bs-grid .bs-frame { aspect-ratio: 9 / 16; border-radius: 12px; }
+.bs-grid .bs-frame img { height: 100%; object-fit: cover; }
+.photo-archive summary > span { flex: 1; text-align: center; }
+.wedding-detail.wedding-pair { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 6px; background: transparent; }
+.voice-name { position: absolute; z-index: 2; bottom: 14%; left: 0; width: 100%; text-align: center; color: white; font-weight: 600; text-shadow: 0 1px 5px #000; }
+.cast-photo img[src$="xcho-new.webp"] { object-position: center top; }
+@media (max-width: 760px) {
+  html, body { max-width: 100%; overflow-x: clip; overscroll-behavior-x: none; }
+  .hero-scroll, .hero-scroll.is-static { height: 100svh; }
+  .hero-scroll .hero-sticky { position: relative; height: 100%; }
+  .hero-scroll + .works { margin-top: 0; }
+}
+
+.photo-archive {
+  background: #f0eee8;
+  color: #242323;
+  padding-inline: clamp(14px, 2.4vw, 36px);
+}
+.photo-archive summary { position: relative; padding-block: 32px 22px; }
+.photo-archive summary > small { position: absolute; right: 0; font-size: 0; }
+.photo-archive summary > small b { color: currentColor; }
+.photo-archive .bs-grid { scrollbar-color: #9c978e #e5e1d9; }

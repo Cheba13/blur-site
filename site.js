@@ -406,6 +406,8 @@ document.querySelector('#brief-form').addEventListener('submit',e=>{
   const screening = document.querySelector('#screening');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+  const compactScreen = matchMedia('(max-width: 760px)');
+
   const ICON = name => `<svg class="i i-${name}" aria-hidden="true" focusable="false"><use href="#i-${name}"/></svg>`;
   const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));
   const smooth = (position, start, end) => {
@@ -476,7 +478,7 @@ document.querySelector('#brief-form').addEventListener('submit',e=>{
     const elapsed = previous ? Math.min(now - previous, 40) : 16;
     previous = now;
     const distance = Math.max(1, hero.offsetHeight - stage.offsetHeight);
-    const target = paused ? 0 : clamp(-hero.getBoundingClientRect().top / distance);
+    const target = paused || compactScreen.matches ? 0 : clamp(-hero.getBoundingClientRect().top / distance);
     progress = Math.abs(target - progress) < 0.002
       ? target
       : progress + (target - progress) * (1 - Math.exp(-elapsed / 60));
