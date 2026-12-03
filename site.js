@@ -360,6 +360,63 @@
   });
 })();
 
+(() => {
+  const folders = document.querySelectorAll('.work-folder');
+  folders.forEach(button => button.addEventListener('click', () => {
+    const opening = button.getAttribute('aria-expanded') === 'false';
+    folders.forEach(folder => {
+      const selected = opening && folder === button;
+      folder.setAttribute('aria-expanded', String(selected));
+      document.getElementById(folder.getAttribute('aria-controls')).hidden = !selected;
+    });
+  }));
+
+  const frameObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) entry.target.classList.toggle('trim-lit', entry.isIntersecting);
+  });
+  document.querySelectorAll('.photo-archive,.wedding-still,.reel-trim,.voice-stage,.work-frame,.bs-frame,.wedding-frame,.cast-photo').forEach(frame => {
+    const light = document.createElement('span');
+    light.className = 'trim-glint';
+    light.setAttribute('aria-hidden', 'true');
+    frame.append(light);
+    frameObserver.observe(frame);
+  });
+
+  const rail = document.querySelector('.bs-grid');
+  if (!rail) return;
+  const toggle = document.querySelector('.rail-toggle');
+  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visible = false;
+  let raf = 0;
+  let previous = 0;
+  let position = 0;
+  function tick(time) {
+    position += Math.min(time - (previous || time), 80) * .023;
+    previous = time;
+    const step = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
+    if (step > 0 && position >= step) {
+      rail.append(rail.firstElementChild);
+      position -= step;
+    }
+    rail.scrollLeft = position;
+    raf = requestAnimationFrame(tick);
+  }
+  function update() {
+    cancelAnimationFrame(raf);
+    toggle.textContent = paused ? 'Продолжить ленту' : 'Приостановить ленту';
+    if (paused || !visible || document.hidden) return;
+    position = rail.scrollLeft;
+    previous = 0;
+    raf = requestAnimationFrame(tick);
+  }
+  for (const event of ['pointerdown','wheel','focusin','keydown']) {
+    rail.addEventListener(event, () => { paused = true; update(); }, {passive:true});
+  }
+  toggle.addEventListener('click', () => { paused = !paused; update(); });
+  document.addEventListener('visibilitychange', update);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(rail);
+})();
+
 // script.js
 ;document.documentElement.classList.add('js');
 const menu=document.querySelector('.menu-button'),nav=document.querySelector('#navigation');
