@@ -303,7 +303,7 @@
     event.preventDefault(); origin = link;
     const title = link.dataset.film;
     modal.querySelector('h3').textContent = title;
-    player.setAttribute('aria-label', title); player.poster = link.querySelector('img').src; player.src = link.href;
+    player.setAttribute('aria-label', title); player.muted = link.hasAttribute('data-muted'); player.poster = link.querySelector('img').src; player.src = link.href;
     modal.showModal(); document.dispatchEvent(new Event('screeningchange')); document.body.style.overflow = 'hidden'; player.play().catch(() => {});
   }));
   modal.querySelector('button').addEventListener('click', () => modal.close());
