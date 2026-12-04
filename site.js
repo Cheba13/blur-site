@@ -301,6 +301,7 @@
   document.querySelectorAll('[data-film]').forEach(link => link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !modal.showModal) return;
     event.preventDefault(); origin = link;
+    modal.classList.toggle('is-backstage', Boolean(link.closest('.photo-archive')));
     const title = link.dataset.film;
     modal.querySelector('h3').textContent = title;
     player.setAttribute('aria-label', title); player.muted = link.hasAttribute('data-muted'); player.poster = link.querySelector('img').src; player.src = link.href;
@@ -430,7 +431,7 @@ const assets = {
 };
 const gallery=document.querySelector('#gallery');let photos=[],index=0,opener;
 function showPhoto(){gallery.querySelector('img').src=`assets/${photos[index]}.jpg`;gallery.querySelector('img').alt=`Бэкстейдж BLUR — фотография ${index+1}`;document.querySelector('#gallery-count').textContent=`${String(index+1).padStart(2,'0')} / ${String(photos.length).padStart(2,'0')}`;}
-document.querySelectorAll('[data-gallery]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();opener=b;photos=assets[b.dataset.gallery];index=+(b.dataset.index||0);showPhoto();gallery.showModal();document.body.style.overflow='hidden';}));
+document.querySelectorAll('[data-gallery]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();opener=b;photos=assets[b.dataset.gallery];index=+(b.dataset.index||0);showPhoto();gallery.classList.toggle('is-backstage', b.dataset.gallery === 'backstage');gallery.showModal();document.body.style.overflow='hidden';}));
 function next(d){index=(index+d+photos.length)%photos.length;showPhoto();}gallery.querySelector('.gallery-next').addEventListener('click',()=>next(1));gallery.querySelector('.gallery-prev').addEventListener('click',()=>next(-1));gallery.querySelector('.gallery-close').addEventListener('click',()=>gallery.close());gallery.addEventListener('close',()=>{document.body.style.overflow='';opener?.focus();});gallery.addEventListener('click',e=>{if(e.target===gallery){const r=gallery.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)gallery.close();}});gallery.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next(1);if(e.key==='ArrowLeft')next(-1);});
 document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{document.querySelector('textarea').value=a.dataset.service+'\n';}));
 // Заявка уходит в Telegram: открывается чат с @cheba_3, текст уже вписан — посетителю остаётся нажать «Отправить».

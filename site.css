@@ -1514,3 +1514,8 @@ a:hover .lens .ring, button:hover .lens .ring { transform: rotate(135deg); }
   20%,75% { opacity: .8; }
   100% { opacity: 0; background-position: center -20%; }
 }
+
+.photo-archive .bs-badge, #screening.is-backstage .screening-bar small, #screening.is-backstage .screening-bar button { font-size: 0; }
+#screening.is-backstage #screening-title { display: none; }
+.photo-archive .bs-badge { display: none; }
+#gallery.is-backstage #gallery-count { visibility: hidden; }
